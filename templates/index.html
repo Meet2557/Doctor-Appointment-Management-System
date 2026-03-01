@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-4 bg-light rounded-3 shadow-sm">
+  <h1 class="display-6">Doctor Appointment Management System</h1>
+  <p class="lead">Book appointments, manage patient schedules, and streamline clinical operations.</p>
+  <p class="mb-0">Default Admin Login: <strong>admin@hospital.com / admin123</strong></p>
+</div>
+
+<div class="card mt-4 shadow-sm">
+  <div class="card-header bg-white"><h5 class="mb-0">Available Doctors</h5></div>
+  <div class="card-body">
+    {% if doctors %}
+      <div class="row g-3">
+        {% for doctor in doctors %}
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 bg-body-tertiary">
+              <div class="card-body">
+                <h5 class="card-title">{{ doctor.name }}</h5>
+                <p class="card-text mb-1"><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+                <small class="text-muted">{{ doctor.email }}</small>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">No doctors found. Admin can add doctors from dashboard.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

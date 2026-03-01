@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Doctor Dashboard</h3>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white"><h5 class="mb-0">Assigned Appointments</h5></div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-striped mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Patient Name</th>
+            <th>Patient Email</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Update Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for appt in appointments %}
+            <tr>
+              <td>{{ appt.id }}</td>
+              <td>{{ appt.patient_name }}</td>
+              <td>{{ appt.patient_email }}</td>
+              <td>{{ appt.date }}</td>
+              <td>{{ appt.time }}</td>
+              <td><span class="badge bg-secondary">{{ appt.status }}</span></td>
+              <td>
+                <form method="POST" action="{{ url_for('update_appointment_status', appointment_id=appt.id) }}" class="d-flex gap-2">
+                  <select name="status" class="form-select form-select-sm" required>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="Completed">Completed</option>
+                  </select>
+                  <button class="btn btn-sm btn-primary">Update</button>
+                </form>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="7" class="text-center py-3">No appointments assigned.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

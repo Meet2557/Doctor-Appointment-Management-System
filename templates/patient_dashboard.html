@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Patient Dashboard</h3>
+  <a class="btn btn-outline-primary" href="{{ url_for('edit_profile') }}">Edit Profile</a>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-white"><h5 class="mb-0">Book Appointment</h5></div>
+  <div class="card-body">
+    <form method="POST" action="{{ url_for('book_appointment') }}" class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Doctor</label>
+        <select name="doctor_id" class="form-select" required>
+          <option value="">Choose...</option>
+          {% for d in doctors %}
+            <option value="{{ d.id }}">{{ d.name }} ({{ d.specialization }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Date</label>
+        <input type="date" name="date" class="form-control" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Time</label>
+        <input type="time" name="time" class="form-control" required>
+      </div>
+      <div class="col-md-2 d-grid">
+        <label class="form-label invisible">Book</label>
+        <button class="btn btn-primary">Book</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white"><h5 class="mb-0">My Appointments</h5></div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-striped mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Doctor</th>
+            <th>Specialization</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for appt in appointments %}
+          <tr>
+            <td>{{ appt.id }}</td>
+            <td>{{ appt.doctor_name }}</td>
+            <td>{{ appt.specialization }}</td>
+            <td>{{ appt.date }}</td>
+            <td>{{ appt.time }}</td>
+            <td><span class="badge bg-secondary">{{ appt.status }}</span></td>
+            <td>
+              {% if appt.status != 'Completed' and appt.status != 'Cancelled' %}
+                <form method="POST" action="{{ url_for('cancel_appointment', appointment_id=appt.id) }}">
+                  <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                </form>
+              {% else %}
+                <span class="text-muted">-</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="7" class="text-center py-3">No appointments yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
