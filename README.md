@@ -37,10 +37,26 @@ A complete Flask + SQLite project for managing doctor appointments with separate
 - `doctors (id, name, specialization, email, password)`
 - `appointments (id, patient_id, doctor_id, date, time, status)`
 
-## Run Instructions
+## One Single Entry Point (Run + Tests)
+Use `manage.py` for everything:
+
 ```bash
 pip install flask flask-login
-python app.py
+```
+
+### Run checks + tests only
+```bash
+python manage.py test
+```
+
+### Run checks + tests, then start app
+```bash
+python manage.py all
+```
+
+### Start app directly
+```bash
+python manage.py run
 ```
 
 Open in browser:
@@ -50,4 +66,4 @@ Open in browser:
 - Email: `admin@hospital.com`
 - Password: `admin123`
 
-> The database (`database.db`) is auto-initialized when running `app.py` for the first time.
+> The database (`database.db`) is auto-initialized when running the app.
